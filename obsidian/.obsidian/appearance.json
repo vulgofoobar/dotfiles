@@ -5,7 +5,8 @@
   "showRibbon": true,
   "enabledCssSnippets": [
     "side_dock_actions",
-    "side_dock"
+    "side_dock",
+    "vulgofoobar_theme"
   ],
   "baseFontSize": 20,
   "theme": "obsidian",

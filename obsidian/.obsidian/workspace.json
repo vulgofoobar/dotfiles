@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "b60ed866420a9dcb",
+        "id": "0aebf208e2062964",
         "type": "tabs",
         "children": [
           {
-            "id": "0db034432519194c",
+            "id": "6149b7c78a8e8be8",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01. rough notes/my specs.md",
+                "file": "06. main notes/spaced repetition.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -28,7 +28,31 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "my specs"
+              "title": "spaced repetition"
+            }
+          },
+          {
+            "id": "6ba4db09b274649f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "06. main notes/what's a matrix characteristics?.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "what's a matrix characteristics?"
             }
           }
         ]
@@ -196,11 +220,13 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "0db034432519194c",
+  "active": "6149b7c78a8e8be8",
   "lastOpenFiles": [
+    "06. main notes/what's a matrix characteristics?.md",
+    "06. main notes/spaced repetition.md",
+    "01. rough notes/my specs.md",
     "01. rough notes/mental shit.md",
     "01. rough notes/side quests (archived).md",
-    "06. main notes/spaced repetition.md",
     "01. rough notes/daily information digest.md",
     "06. main notes/what's a matrix?.md",
     "06. main notes/what's an array characteristics?.md",
@@ -222,8 +248,6 @@
     "01. rough notes/introduction to model context protocol.md",
     "01. rough notes/interview questions.md",
     "01. rough notes/how to torrent.md",
-    "01. rough notes/get started making music.md",
-    "01. rough notes/getting started with rails.md",
     "Untitled 2",
     "Untitled 1",
     "questions on how to evaluate",
