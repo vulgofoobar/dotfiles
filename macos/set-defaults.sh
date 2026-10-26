@@ -24,6 +24,7 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 # General UI/UX                                                               #
 ###############################################################################
 sudo nvram SystemAudioVolume=" "
+sudo nvram StartupMute=%01
 defaults write NSGlobalDomain AppleInterfaceStyle Dark
 # Use AirDrop over every interface. srsly this should be a default.
 defaults write com.apple.NetworkBrowser BrowseAllInterfaces 1
@@ -47,7 +48,7 @@ sudo pmset -b sleep 5
 defaults write com.apple.dock "tilesize" -int "33"
 defaults write com.apple.dock "orientation" -string "bottom"
 defaults write com.apple.dock "autohide" -bool "true"
-defaults write com.apple.dock "autohide-time-modifier" -float "0" 
+defaults write com.apple.dock "autohide-time-modifier" -float "0"
 defaults write com.apple.dock "show-recentss" -bool "false"
 defaults write com.apple.dock "mineffect" -string "scale"
 defaults write com.apple.dock "static-only" -bool "true"
@@ -56,7 +57,7 @@ defaults write com.apple.dock "static-only" -bool "true"
 # Screenshots                                                                 #
 ###############################################################################
 defaults write com.apple.screencapture "disable-shadow" -bool "true"
-defaults write com.apple.screencapture "include-date" -bool "false" 
+defaults write com.apple.screencapture "include-date" -bool "false"
 defaults write com.apple.screencapture "location" -string "~/Desktop"
 defaults write com.apple.screencapture "show-thumbnail" -bool "true"
 defaults write com.apple.screencapture "type" -string "png"
@@ -73,11 +74,14 @@ defaults write com.apple.finder "FXDefaultSearchScope" -string "SCcf"
 defaults write com.apple.finder "FXRemoveOldTrashItems" -bool "true"
 defaults write com.apple.finder "FXEnableExtensionChangeWarning" -bool "false"
 defaults write com.apple.universalaccess "showWindowTitlebarIcons" -bool "true"
-defaults write NSGlobalDomain "NSTableViewDefaultSizeMode" -int "1"
+defaults write NSGlobalDomain "NSTableViewDefaultSizeMode" -int "3"
 
 # Avoid creating .DS_Store files on network or USB volumes
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+
+# Open file defaults
+duti -s md.obsidian net.daringfireball.markdown all
 
 ###############################################################################
 # Desktop                                                                     #
