@@ -39,6 +39,8 @@ cask 'iterm2'
 brew 'docker'
 brew 'docker-compose'
 brew 'colima'
+brew 'inetutils'
+brew 'samba'
 
 # .menu-bar
 brew 'felixkratz/formulae/sketchybar', trusted: true
