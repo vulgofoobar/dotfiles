@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LaunchAgent: Maximize all open windows hourly
+
+  This plist configures macOS's launchd to automatically run the max-windows
+  script every hour (3600 seconds), repositioning and resizing all open windows
+  according to the two-monitor setup defined in the script.
+
+  Install: launchctl load $HOME/.dotfiles/macos/com.user.max-windows.plist
+  Uninstall: launchctl unload $HOME/.dotfiles/macos/com.user.max-windows.plist
+  Check status: launchctl list | grep max-windows
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.user.max-windows</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>max-windows</string>
+  </array>
+
+  <key>StartInterval</key>
+  <integer>3600</integer>
+</dict>
+</plist>
