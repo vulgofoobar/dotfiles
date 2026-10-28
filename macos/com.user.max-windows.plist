@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"\>
 <!--
   LaunchAgent: Maximize all open windows hourly
 
@@ -15,13 +15,24 @@
 <dict>
   <key>Label</key>
   <string>com.user.max-windows</string>
-
   <key>ProgramArguments</key>
   <array>
-    <string>max-windows</string>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>pgrep -x yabai >/dev/null &amp;&amp; /Users/ritalee/.rbenv/versions/4.0.1/bin/ruby /usr/local/bin/max-windows</string>
   </array>
-
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/ritalee/.rbenv/versions/4.0.1/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
   <key>StartInterval</key>
-  <integer>3600</integer>
+  <integer>600</integer>
+  <key>StandardOutPath</key>
+  <string>/tmp/max-windows.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/max-windows.err.log</string>
 </dict>
 </plist>

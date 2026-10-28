@@ -117,7 +117,14 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
-defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool true
+
+###############################################################################
+# LaunchAgent                                                                 #
+###############################################################################
+mkdir -p ~/Library/LaunchAgents
+cp ~/.dotfiles/macos/com.user.max-windows.plist ~/Library/LaunchAgents/com.user.max-windows.plist
+launchctl load ~/Library/LaunchAgents/com.user.max-windows.plist 2>/dev/null || true
 
 ###############################################################################
 # Kill affected applications                                                  #
