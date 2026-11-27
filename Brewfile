@@ -56,6 +56,10 @@ brew 'ollama'
 brew tap zylon-ai/tap
 brew 'private-gpt'
 
+# .ai agents
+cask 'zed'
+cask 'antigravity-cli'
+
 # .browsers
 cask 'brave-browser'
 # cask 'firefox'
@@ -98,7 +102,7 @@ cask 'notion'
 
 # .editor
 cask 'visual-studio-code'
-cask 'zed'
+cask 'antigravity-ide'
 
 # .vpn
 cask 'surfshark'
