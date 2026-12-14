@@ -2,3 +2,7 @@
 *~
 *.swp
 /postgres/*
+.env
+GEMINI.md
+CLAUDE.md
+/scratch/
