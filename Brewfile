@@ -41,6 +41,8 @@ brew 'docker-compose'
 brew 'colima'
 brew 'inetutils'
 brew 'samba'
+brew 'duti'
+brew 'direnv'
 
 # .menu-bar
 brew 'felixkratz/formulae/sketchybar', trusted: true
