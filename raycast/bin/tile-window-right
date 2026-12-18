@@ -1,0 +1,93 @@
+#!/usr/bin/env ruby
+
+# @raycast.schemaVersion 1
+# @raycast.title Tile Window Right
+# @raycast.mode silent
+# @raycast.icon ➡️
+# @raycast.packageName Window Manager
+
+#
+# Tile the active window to the right half of its screen
+#
+# Window manager script that tiles the frontmost window to the right half.
+# This is tailored to my two-monitor setup.
+# It may need some tweaks.
+#
+# OPTIONS:
+#   --help, -h          Show this help message
+#
+# USAGE:
+#   $ ./tile-window-right
+#   # => Tile the active window to the right half of its screen
+#   $ ./tile-window-right --help
+#   # => Outputs help message
+#
+# OS SUPPORT:
+#   MacOS
+# ponytail: gum is loaded only for --help so the tiling path has no gem deps
+# (Raycast/hotkey runs use system ruby, which can't install gems).
+def show_help
+  require 'bundler/inline'
+  gemfile do
+    source 'https://rubygems.org'
+    gem 'gum'
+  end
+  require 'gum'
+
+  script_name = Gum.style('./tile-window-right', foreground: 1)
+  help_text = <<~HELP
+    #{
+      Gum.format(<<~HEADER, type: :markdown)
+        # awesome@scripts > /bins > #{script_name}
+      HEADER
+    }
+
+    #{
+      Gum.format(<<~MAIN, type: :markdown)
+        # WHAT THIS SCRIPT DO?
+              Tile the active window to the right half of its screen
+
+              Window manager script that tiles the frontmost window to the right half.
+              This is tailored to my two-monitor setup.
+              It may need some tweaks.
+
+        # OPTIONS:
+              --help, -h          Show this help message
+
+        # USAGE:
+              $ ./tile-window-right
+              # => Tile the active window to the right half of its screen
+              $ ./tile-window-right --help
+              # => Outputs help message
+
+        # OS SUPPORT:
+              MacOS
+      MAIN
+    }
+  HELP
+
+  Gum.pager(help_text, soft_wrap: true)
+  exit 0
+end
+
+if ARGV.include?('--help') || ARGV.include?('-h')
+  show_help
+end
+
+system(<<~'COMMAND') or exit 1
+  osascript <<'SCRIPT'
+  tell application "System Events"
+    set p to first process whose frontmost is true
+    set w to window 1 of p
+    set {winX, winY} to position of w
+    set {winW, winH} to size of w
+    if winY + winH / 2 < 0 then
+      set position of w to {664, -1058}
+      set size of w to {960, 1058}
+    else
+      set position of w to {720, 21}
+      set size of w to {720, 877}
+    end if
+  end tell
+  SCRIPT
+COMMAND

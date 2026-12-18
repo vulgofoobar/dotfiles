@@ -1,0 +1,61 @@
+#!/usr/bin/env ruby
+
+# @raycast.schemaVersion 1
+# @raycast.title Max Windows
+# @raycast.mode silent
+# @raycast.icon 🪟
+# @raycast.packageName Window Manager
+# see ~/.dotfiles/bin/max-windows
+ENV['PATH'] = "/opt/homebrew/bin:#{ENV['PATH']}"
+
+# ponytail: assumes yabai is installed (config-yabai installs it); add install check if needed.
+[
+  'yabai -m config layout float',
+  'yabai -m config auto_balance on',
+  'yabai -m config external_bar all:0:20',
+  'yabai -m config top_padding 0'
+].each { |cmd| system(cmd) or exit 1 }
+
+system(<<~'COMMAND')
+  osascript <<'SCRIPT'
+  on windowCenterY(w)
+    tell application "System Events"
+      set {winX, winY} to position of w
+      set {winW, winH} to size of w
+    end tell
+    return winY + winH / 2
+  end windowCenterY
+
+  on externalMonitor(w)
+    return windowCenterY(w) < 0
+  end externalMonitor
+
+  tell application "System Events"
+    repeat with p in (every process whose background only is false)
+      set procName to name of p
+      repeat with w in (windows of p)
+        try
+          if my externalMonitor(w) then
+            if procName is in {"Surfshark", "Calendar", "Clock"} then
+              set position of w to {184, -890}
+              set size of w to {960, 700}
+            else
+              set position of w to {-296, -1058}
+              set size of w to {1920, 1058}
+            end if
+          else if procName is "Surfshark" then
+            set position of w to {320, 150}
+            set size of w to {800, 600}
+          else if procName is in {"Calendar", "Clock"} then
+            set position of w to {240, 150}
+            set size of w to {960, 600}
+          else
+            set position of w to {0, 21}
+            set size of w to {1440, 877}
+          end if
+        end try
+      end repeat
+    end repeat
+  end tell
+  SCRIPT
+COMMAND
