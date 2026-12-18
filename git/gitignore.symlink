@@ -5,4 +5,5 @@
 .env
 GEMINI.md
 CLAUDE.md
+AGENTS.MD
 /scratch/
