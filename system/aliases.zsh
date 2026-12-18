@@ -5,7 +5,7 @@ alias brew-update!='brew update; brew upgrade; brew cleanup'
 alias software-update!='sudo softwareupdate -ia --verbose'
 alias update!='brew-update! && software-update! && mas upgrade'
 alias icloud='cd ~/Library/Mobile\ Documents/com~apple~CloudDocs'
-alias backup!='mtmrbackup; vscodebackup; karabinerbackup; sketchybarbackup; obsidianbackup'
+alias backup!='mtmrbackup; vscodebackup; sketchybarbackup; obsidianbackup'
 
 # cli utility
 # displays scrolling digital rain matrix-style effect in terminal

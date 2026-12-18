@@ -90,7 +90,6 @@ cask 'sonic-pi'
 cask 'nikitabobko/tap/aerospace', trusted: true
 # cask 'megasync'
 # cask 'blender'
-# cask 'karabiner-elements'
 # mas "Magnet", id: 441258766
 # cask 'tageditor'
 # mas "Tag Editor 2", id: 984278082
